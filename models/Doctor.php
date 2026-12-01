@@ -8,11 +8,11 @@ require_once __DIR__ . '/BaseModel.php';
  */
 class Doctor extends BaseModel
 {
-    public $name;
-    public $about;
-    public $photo;
-    public $is_active;
-    public $user_id;
+    public string $name;
+    public ?string $about;
+    public ?string $photo;
+    public int $is_active;
+    public int $user_id;
 
     protected function getTableName()
     {
@@ -59,14 +59,13 @@ class Doctor extends BaseModel
      */
     public function createDoctor($name, $about, $userId, $photo = null, $isActive = 1)
     {
-        $doctor = new Doctor();
-        $doctor->name = $name;
-        $doctor->about = $about;
-        $doctor->user_id = $userId;
-        $doctor->photo = $photo;
-        $doctor->is_active = $isActive;
+        $this->name = $name;
+        $this->about = $about;
+        $this->user_id = $userId;
+        $this->photo = $photo;
+        $this->is_active = $isActive;
 
-        return $doctor->save();
+        return $this->save();
     }
 
     /**
