@@ -55,14 +55,14 @@ $(document).ready(function () {
         }
     });
 
-    // Trigger change event on page load if doctor permission is selected by default
-    if ($('#permission, #edit_permission').val() === 'doctor') {
-        $('#permission, #edit_permission').trigger('change');
+    // Trigger change event on page load if doctor role is selected by default
+    if ($('#role, #edit_role').val() === 'doctor') {
+        $('#role, #edit_role').trigger('change');
     }
 
-    $('#permission').change(function () {
-        var permission = $(this).val();
-        if (permission === 'doctor') {
+    $('#role').change(function () {
+        var role = $(this).val();
+        if (role === 'doctor') {
             $('#additional-fields').html(
                 '<div class="row mt-2">' +
                 '<div class="col-12 mb-3">' +
@@ -164,10 +164,10 @@ $(document).ready(function () {
         }
     });
 
-    $('#edit_permission').change(function () {
-        var permission = $(this).val();
-        if (permission === 'doctor') {
-            $('#edit-additional-fields').html(
+    $('#role').change(function () {
+        var role = $(this).val();
+        if (role === 'doctor') {
+            $('#edit_additional-fields').html(
                 '<div class="row mt-2">' +
                 '<div class="col-12 mb-3">' +
                 '<label for="name" class="form-label">Doctor Name</label>' +

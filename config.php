@@ -25,7 +25,7 @@ define('BASE_PATH', __DIR__);          // Absolute folder path of the project (f
 define('APP_FOLDER', '/');   // Folder name under the web root (used to build URLs)
 define('SLOT_DURATION', 'PT60M');      // Length of one appointment slot (ISO 8601: 60 minutes)
 
-// Permission names stored in the `users.permission` column
+// Role names stored in the `users.role` column
 define('PERMISSION_OPERATOR', 'operator');
 define('PERMISSION_DOCTOR', 'doctor');
 

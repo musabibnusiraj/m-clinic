@@ -4,11 +4,10 @@ require_once __DIR__ . '/BaseController.php';
 require_once __DIR__ . '/../helpers/ImageUploader.php';
 require_once __DIR__ . '/../models/User.php';
 require_once __DIR__ . '/../models/Doctor.php';
-
 /**
  * UserController - AJAX actions for the Users page.
  *
- * A user with the 'doctor' permission also gets a doctor profile
+ * A user with the 'doctor' role also gets a doctor profile
  * (name, about text, photo) stored in the doctors table.
  */
 class UserController extends BaseController
@@ -28,22 +27,22 @@ class UserController extends BaseController
     }
 
     /**
-     * Creates a user (and a doctor profile when the permission is 'doctor').
+     * Creates a user (and a doctor profile when the role is 'doctor').
      */
     protected function create()
     {
         $username   = $this->input('name');
         $email      = $this->input('email');
-        $permission = $this->input('permission');
+        $role = $this->input('role');
 
         $this->validateUserFields($username, $email);
-        $this->validatePermission($permission);
+        $this->validatePermission($role);
 
         $user = new User();
         if ($user->isUsernameOrEmailTaken($username, $email)) {
             JsonResponse::error('Failed to create user. May be user already exist!');
         }
-
+       
         // Save the doctor's photo (null when no photo was chosen)
         $uploader = new ImageUploader(BASE_PATH . '/assets/uploads/');
         $photoFileName = $uploader->save($_FILES['image'] ?? null);
@@ -52,11 +51,11 @@ class UserController extends BaseController
         $user->username = $username;
         $user->email = $email;
         $user->password = $this->input('password');
-        $user->permission = $permission;
+        $user->role = $role;
         $user->is_active = 1;
         $userId = $user->save();
 
-        if ($permission === PERMISSION_DOCTOR) {
+        if ($role === PERMISSION_DOCTOR) {
             (new Doctor())->createDoctor(
                 $this->input('doctor_name'),
                 $this->input('about_doctor'),
@@ -69,17 +68,17 @@ class UserController extends BaseController
     }
 
     /**
-     * Updates a user (and the doctor details when the permission is 'doctor').
+     * Updates a user (and the doctor details when the role is 'doctor').
      */
     protected function update()
     {
         $id         = $this->input('id');
         $username   = $this->input('user_name');
         $email      = $this->input('email');
-        $permission = $this->input('permission', PERMISSION_DOCTOR);
+        $role = $this->input('role', PERMISSION_DOCTOR);
 
         $this->validateUserFields($username, $email);
-        $this->validatePermission($permission);
+        $this->validatePermission($role);
 
         $user = new User();
         if ($user->isUsernameOrEmailTaken($username, $email, $id)) {
@@ -90,11 +89,11 @@ class UserController extends BaseController
         $user->username = $username;
         $user->email = $email;
         $user->password = $this->input('password');
-        $user->permission = $permission;
+        $user->role = $role;
         $user->is_active = ($this->input('is_active') == 1) ? 1 : 0;
         $user->save();
 
-        if ($permission === PERMISSION_DOCTOR) {
+        if ($role === PERMISSION_DOCTOR) {
             (new Doctor())->updateDetails(
                 $this->input('doctor_id'),
                 $this->input('doctor_name'),
@@ -168,14 +167,14 @@ class UserController extends BaseController
     }
 
     /**
-     * Only the known permission names are accepted.
+     * Only the known role names are accepted.
      *
      * @throws InvalidArgumentException
      */
-    private function validatePermission($permission)
+    private function validatePermission($role)
     {
-        if (!in_array($permission, [PERMISSION_OPERATOR, PERMISSION_DOCTOR], true)) {
-            throw new InvalidArgumentException('Invalid permission.');
+        if (!in_array($role, [PERMISSION_OPERATOR, PERMISSION_DOCTOR], true)) {
+            throw new InvalidArgumentException('Invalid role.');
         }
     }
 }

@@ -4,7 +4,7 @@ require_once __DIR__ . '/BaseModel.php';
 
 /**
  * User - a person who can log in (table: users).
- * The permission is either 'operator' (admin) or 'doctor'.
+ * The role is either 'operator' (admin) or 'doctor'.
  *
  * The password is stored as a hash (never as plain text).
  */
@@ -13,7 +13,7 @@ class User extends BaseModel
     public $username;
     public $email;
     public $password;      // Plain text while saving; the database only gets the hash
-    public $permission;
+    public $role;
     public $is_active;
 
     protected function getTableName()
@@ -28,7 +28,7 @@ class User extends BaseModel
      */
     public function getAll()
     {
-        return $this->pm->fetchAll('SELECT users.id, users.username, users.email, users.permission, users.is_active FROM users ORDER BY username');
+        return $this->pm->fetchAll('SELECT users.id, users.username, users.email, users.role, users.is_active FROM users ORDER BY username');
     }
 
     /**
@@ -39,12 +39,12 @@ class User extends BaseModel
     protected function addNewRec()
     {
         return $this->pm->insert(
-            'INSERT INTO users (username, password, permission, email, is_active)
-             VALUES (:username, :password, :permission, :email, :is_active)',
+            'INSERT INTO users (username, password, role, email, is_active)
+             VALUES (:username, :password, :role, :email, :is_active)',
             [
                 ':username'   => $this->username,
                 ':password'   => password_hash($this->password, PASSWORD_DEFAULT),
-                ':permission' => $this->permission,
+                ':role' => $this->role,
                 ':email'      => strtolower($this->email),
                 ':is_active'  => $this->is_active,
             ]
@@ -58,13 +58,13 @@ class User extends BaseModel
     {
         $sql = 'UPDATE users
                 SET username = :username,
-                    permission = :permission,
+                    role = :role,
                     email = :email,
                     is_active = :is_active';
 
         $params = [
             ':username'   => $this->username,
-            ':permission' => $this->permission,
+            ':role' => $this->role,
             ':email'      => strtolower($this->email),
             ':is_active'  => $this->is_active,
             ':id'         => $this->id,
@@ -116,7 +116,7 @@ class User extends BaseModel
     public function getUserWithDoctorById($id)
     {
         return $this->pm->fetchOne(
-            'SELECT users.id, users.username, users.email, users.is_active, users.permission,
+            'SELECT users.id, users.username, users.email, users.is_active, users.role,
                     doctors.id AS doctor_id, doctors.name, doctors.about, doctors.photo,
                     doctors.is_active AS doctor_is_active
              FROM users

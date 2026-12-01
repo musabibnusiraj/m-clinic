@@ -17,7 +17,7 @@ require_once __DIR__ . '/AppManager.php';
 class Auth
 {
     /**
-     * Returns the logged-in user's id (null when nobody is logged in).
+     * Returns the logged-in user's role: 'operator' or 'doctor'.
      */
     public static function userId()
     {
@@ -31,11 +31,11 @@ class Auth
 
 
     /**
-     * Returns the logged-in user's permission: 'operator' or 'doctor'.
+     * Returns the logged-in user's role: 'operator' or 'doctor'.
      */
-    public static function permission()
+    public static function role()
     {
-        return AppManager::getSM()->getAttribute('permission');
+        return AppManager::getSM()->getAttribute('role');
     }
 
     /**
@@ -51,7 +51,7 @@ class Auth
      */
     public static function isOperator()
     {
-        return self::permission() === PERMISSION_OPERATOR;
+        return self::role() === 'operator';
     }
 
     /**

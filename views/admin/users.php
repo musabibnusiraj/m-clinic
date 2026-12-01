@@ -49,7 +49,7 @@ $users = (new User())->getAll();
                   <span class="badge bg-label-danger me-1">Inactive</span>
                 <?php endif; ?>
               </td>
-              <td><span class="badge bg-label-primary me-1 text-capitalize"><?= $user['permission'] ?? 'N/A'; ?></span></td>
+              <td><span class="badge bg-label-primary me-1 text-capitalize"><?= $user['role'] ?? 'N/A'; ?></span></td>
               <td>
                 <div class="dropdown">
                   <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
@@ -71,16 +71,21 @@ $users = (new User())->getAll();
 </div>
 <!-- / Content -->
 
+
+
 <!-- Modal -->
 <div class="modal fade" id="createNewUser" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered" role="document">
+
+    <!-- enctype="multipart/form-data" allows file uploads and sends POST fields as multipart form data. -->
+
     <form id="create-form"
       action="<?= url('services/user/ajax_fn.php'); ?>"
       method="POST"
       enctype="multipart/form-data"
       class="modal-content">
 
-      <input type="hidden" name="action" value="create">
+      <input type="hidden" name="action" value="create_user">
 
       <div class="modal-header">
         <h5 class="modal-title" id="modalCenterTitle">Create New User</h5>
@@ -136,10 +141,10 @@ $users = (new User())->getAll();
           </div>
           <div class="col-md-6">
             <label for="roleWithTitle" class="form-label">Role</label>
-            <select id="roleWithTitle" name="permission" class="form-select" required>
+            <select id="role" name="role" class="form-select" required>
               <option value="" selected disabled>Select role</option>
               <option value="operator">Operator</option>
-              <option value="admin">Admin</option>
+              <option value="doctor">Doctor</option>
             </select>
           </div>
           <div class="col-md-6">
@@ -149,6 +154,8 @@ $users = (new User())->getAll();
               <option value="0">Inactive</option>
             </select>
           </div>
+          <div id="additional-fields" class="col-12"></div>
+          
         </div>
       </div>
       <div class="modal-footer">

@@ -208,7 +208,7 @@ $currentFilename = basename($_SERVER['SCRIPT_NAME']);
                                                 </div>
                                                 <div class="flex-grow-1">
                                                     <h6 class="mb-0"><?= Auth::username(); ?></h6>
-                                                    <small class="text-body-secondary text-capitalize"><?= Auth::permission(); ?></small>
+                                                    <small class="text-body-secondary text-capitalize"><?= Auth::role(); ?></small>
                                                 </div>
                                             </div>
                                         </a>
