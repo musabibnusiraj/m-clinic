@@ -1,5 +1,6 @@
 
 $(document).ready(function () {
+
     $('#create').on('click', function () {
         var form = $('#create-form')[0] ?? null;
         if (!form) console.log('Something went wrong..');
@@ -51,7 +52,7 @@ $(document).ready(function () {
 
     $('.delete-treatment-btn').on('click', async function () {
         var id = $(this).data('id');
-     
+
         $('#deleteConfirmModal #delete_treatment_id').val(id);
         $('#deleteConfirmModal').modal('show');
 
@@ -153,24 +154,6 @@ async function getById(id) {
             console.log('Request complete:', response);
         }
     });
-}
-
-function showToast(message, type = 'success') {
-    var $container = $('#toast-container');
-    if (!$container.length) {
-        $container = $('<div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:2000"></div>').appendTo('body');
-    }
-    var $toast = $(
-        '<div class="bs-toast toast fade bg-' + type + '" role="alert" aria-live="assertive" aria-atomic="true">' +
-        '<div class="toast-body text-white d-flex justify-content-between align-items-center">' +
-        '<span></span><button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>' +
-        '</div></div>'
-    );
-    $toast.find('span').text(message);
-    $container.append($toast);
-    var toast = new bootstrap.Toast($toast[0], { delay: 3000 });
-    $toast.on('hidden.bs.toast', function () { $toast.remove(); });
-    toast.show();
 }
 
 async function deleteById(id) {
