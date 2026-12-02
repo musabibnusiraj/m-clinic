@@ -155,7 +155,9 @@ $users = (new User())->getAll();
             </select>
           </div>
           <div id="additional-fields" class="col-12"></div>
-          
+          <div class="mb-3 mt-3">
+            <div id="alert-container"></div>
+          </div>
         </div>
       </div>
       <div class="modal-footer">

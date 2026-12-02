@@ -11,7 +11,6 @@ class Doctor extends BaseModel
     public string $name;
     public ?string $about;
     public ?string $photo;
-    public int $is_active;
     public int $user_id;
 
     protected function getTableName()
@@ -22,13 +21,12 @@ class Doctor extends BaseModel
     protected function addNewRec()
     {
         return $this->pm->insert(
-            'INSERT INTO doctors (name, about, photo, is_active, user_id)
-             VALUES (:name, :about, :photo, :is_active, :user_id)',
+            'INSERT INTO doctors (name, about, photo, user_id)
+             VALUES (:name, :about, :photo, :user_id)',
             [
                 ':name'      => $this->name,
                 ':about'     => $this->about,
                 ':photo'     => $this->photo,
-                ':is_active' => $this->is_active,
                 ':user_id'   => $this->user_id,
             ]
         );
@@ -39,13 +37,12 @@ class Doctor extends BaseModel
         return $this->pm->execute(
             'UPDATE doctors
              SET name = :name, about = :about, photo = :photo,
-                 is_active = :is_active, user_id = :user_id
+                 user_id = :user_id
              WHERE id = :id',
             [
                 ':name'      => $this->name,
                 ':about'     => $this->about,
                 ':photo'     => $this->photo,
-                ':is_active' => $this->is_active,
                 ':user_id'   => $this->user_id,
                 ':id'        => $this->id,
             ]
@@ -63,7 +60,6 @@ class Doctor extends BaseModel
         $this->about = $about;
         $this->user_id = $userId;
         $this->photo = $photo;
-        $this->is_active = $isActive;
 
         return $this->save();
     }
@@ -83,7 +79,7 @@ class Doctor extends BaseModel
 
         // Load the current row first so the fields we do not change stay the same
         $doctor = new Doctor();
-        $doctor->fill($existing, ['id', 'name', 'about', 'photo', 'is_active', 'user_id']);
+        $doctor->fill($existing, ['id', 'name', 'about', 'photo',  'user_id']);
 
         $doctor->name = $name;
         $doctor->about = $about;
@@ -138,13 +134,5 @@ class Doctor extends BaseModel
             'SELECT * FROM doctors WHERE user_id = :user_id',
             [':user_id' => $userId]
         );
-    }
-
-    /**
-     * Returns the active doctor with the smallest id (shown on the public home page).
-     */
-    public function getFirstActiveDoctor()
-    {
-        return $this->pm->fetchOne('SELECT * FROM doctors WHERE is_active = 1 ORDER BY id ASC LIMIT 1');
     }
 }

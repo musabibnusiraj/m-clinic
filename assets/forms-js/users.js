@@ -14,10 +14,7 @@ $(document).ready(function () {
         }
 
         var url = $('#create-form').attr('action');
-
         if (form.checkValidity() && form.reportValidity()) {
-
-
             var formData = new FormData(form);
             console.log('Form data to be sent:', formData);
             // Perform AJAX request
@@ -48,8 +45,6 @@ $(document).ready(function () {
 
                 }
             });
-
-
         } else {
             showAlert('Form is not valid. Please check your inputs.', 'danger');
         }
