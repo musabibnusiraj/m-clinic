@@ -1,11 +1,6 @@
 
 $(document).ready(function () {
-    $('.create-user-btn').on('click', async function () {
-        // var form = $('#create-form')[0];
-        // form.reset();
-        // form.elements.confirm_password.setCustomValidity('');
-        $('#createNewUser').modal('show');
-    })
+    $('.create-user-btn').on('click', async function () {  $('#createNewUser').modal('show'); })
 
 
     $('#create').on('click', function () {
