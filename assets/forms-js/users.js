@@ -1,5 +1,12 @@
 
 $(document).ready(function () {
+    $('.create-user-btn').on('click', async function () {
+        // var form = $('#create-form')[0];
+        // form.reset();
+        // form.elements.confirm_password.setCustomValidity('');
+        $('#createNewUser').modal('show');
+    })
+
 
     $('#create').on('click', function () {
         console.log('Create new user button clicked');
@@ -51,9 +58,18 @@ $(document).ready(function () {
         $('#confirmPasswordInput')[0].setCustomValidity('');
     });
 
-    // Trigger change event on page load if doctor role is selected by default
-    if ($('#role, #edit_role').val() === 'doctor') {
-        $('#role, #edit_role').trigger('change');
+    $('#createNewUser').on('hidden.bs.modal', function () {
+        $('#create-form')[0].reset();
+        $('#role').trigger('change');
+        $('#alert-container').empty();
+    });
+
+    if ($('#role').val() === 'doctor') {
+        $('#role').trigger('change');
+    }
+
+    if ($('#edit_permission').val() === 'doctor') {
+        $('#edit_permission').trigger('change');
     }
 
     $('#role').change(function () {
@@ -80,16 +96,6 @@ $(document).ready(function () {
         }
     });
 
-    function validatePasswords(class1, class2) {
-        if ($('#' + class1).val() === $('#' + class2).val()) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-
-
     $('.edit-user-btn').on('click', async function () {
         var user_id = $(this).data('id');
         await getUserById(user_id);
@@ -113,69 +119,68 @@ $(document).ready(function () {
     })
 
     $('#update-user').on('click', function () {
-        if (!validatePasswords('password', 'confirm-password')) {
-            showAlert('Passwords do not match..!', 'danger', 'edit-alert-container'); // Prevent form submission if passwords do not match
+        var form = $('#update-form')[0];
+        var password = form.elements.password;
+        var confirmPassword = form.elements.confirm_password;
+        var passwordMismatch = password.value !== confirmPassword.value;
+        confirmPassword.setCustomValidity(
+            passwordMismatch && (!password.value || !confirmPassword.value)
+                ? 'Enter both password fields to change the password.'
+                : passwordMismatch
+                    ? 'Passwords do not match.'
+                    : ''
+        );
+
+        if (!form.reportValidity()) {
             return;
         }
-        //
-        // Get the form element
-        var form = $('#update-form')[0];
-        form.reportValidity();
 
-        // Check form validity
-        if (form.checkValidity()) {
-            // Serialize the form data
-            var url = $('#update-form').attr('action');
-            var formData = new FormData($('#update-form')[0]);
+        var url = $('#update-form').attr('action');
+        var formData = new FormData(form);
 
-            // Perform AJAX request
-            $.ajax({
-                url: url,
-                type: 'POST',
-                data: formData, // Form data
-                dataType: 'json',
-                contentType: false,
-                processData: false,
-                success: function (response) {
-                    showAlert(response.message, response.success ? 'primary' : 'danger', 'edit-alert-container');
-                    if (response.success) {
-                        $('#edit-user-modal').modal('hide');
-                        setTimeout(function () {
-                            location.reload();
-                        }, 1000);
-                    }
-                },
-                error: function (error) {
-                    // Handle the error
-                    console.error('Error submitting the form:', error);
-                },
-                complete: function (response) {
-                    // This will be executed regardless of success or error
-                    console.log('Request complete:', response);
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                showAlert(response.message, response.success ? 'primary' : 'danger', 'edit-alert-container');
+                if (response.success) {
+                    $('#editUserModel').modal('hide');
+                    setTimeout(function () {
+                        location.reload();
+                    }, 1000);
                 }
-            });
-        } else {
-            var message = ('Form is not valid. Please check your inputs.');
-            showAlert(message, 'danger');
-        }
+            },
+            error: function (error) {
+                console.error('Error submitting the form:', error);
+                showAlert('Something went wrong..!', 'danger', 'edit-alert-container');
+            },
+            complete: function (response) {
+                console.log('Request complete:', response);
+            }
+        });
     });
 
-    $('#role').change(function () {
+    $('#password, #confirm-password').on('input', function () {
+        $('#confirm-password')[0].setCustomValidity('');
+    });
+
+    $('#edit_permission').change(function () {
         var role = $(this).val();
         if (role === 'doctor') {
-            $('#edit_additional-fields').html(
+            $('#edit-additional-fields').html(
+                '<input type="hidden" id="doctor_id" name="doctor_id">' +
                 '<div class="row mt-2">' +
                 '<div class="col-12 mb-3">' +
-                '<label for="name" class="form-label">Doctor Name</label>' +
-                '<input type="text" id="edit_name" name="doctor_name" class="form-control" placeholder="Enter Name" required />' +
+                '<label for="edit-doctor-name" class="form-label">Doctor Name</label>' +
+                '<input type="text" id="edit-doctor-name" name="doctor_name" class="form-control" placeholder="Enter Name" required />' +
                 '</div>' +
                 '<div class="col-12 mb-3">' +
-                '<label for="about" class="form-label">About Doctor</label>' +
-                '<textarea id="edit_about" name="about_doctor" class="form-control" placeholder="Enter About" required></textarea>' +
-                '</div>' +
-                '<div class="col-12 mb-3">' +
-                '<label for="formFile" class="form-label">Doctor Photo</label>' +
-                '<input class="form-control" name="image" id="edit_image" type="file" accept="image/*">' +
+                '<label for="edit-doctor-about" class="form-label">About Doctor</label>' +
+                '<textarea id="edit-doctor-about" name="about_doctor" class="form-control" placeholder="Enter About" required></textarea>' +
                 '</div>' +
                 '</div>'
             );
@@ -183,14 +188,12 @@ $(document).ready(function () {
             $('#edit-additional-fields').empty();
         }
     });
-
 });
 
 async function getUserById(id) {
     var url = $('#update-form').attr('action');
-    $('#edit-additional-fields').empty();
+    $('#edit-alert-container').empty();
 
-    // Perform AJAX request
     $.ajax({
         url: url,
         type: 'GET',
@@ -200,70 +203,30 @@ async function getUserById(id) {
         }, // Form data
         dataType: 'json',
         success: function (response) {
-            console.log(response);
-
-            showAlert(response.message, response.success ? 'primary' : 'danger');
-            if (response.success) {
-                var user_id = response.data.id;
-                var username = response.data.username;
-                var email = response.data.email;
-                var permission = response.data.permission;
-                var is_active = response.data.is_active;
-
-                var doctorName = response.data.name;
-                var doctorId = response.data.doctor_id;
-                var doctorPhoto = response.data.photo;
-                var doctorAbout = response.data.about;
-
-                $('#editUserModel #user_id').val(user_id);
-                $('#editUserModel #user-name').val(username);
-                $('#editUserModel #email').val(email);
-                $('#editUserModel #edit_permission option[value="' + permission + '"]').prop('selected', true);
-                $('#editUserModel #is_active option[value="' + is_active + '"]').prop('selected', true);
-
-                if (permission === 'doctor') {
-
-                    const domain = $('meta[name="domain"]').attr('content'); // Fetch domain from <meta> tag
-                    const doctorPhotoPath = domain + '/assets/uploads/';
-
-                    $('#edit-additional-fields').html(
-                        ' <input type="hidden" id="doctor_id" name="doctor_id" value="' + doctorId + '"></input>' +
-                        '<div class="row mt-2">' +
-                        '<div class="col-12 mb-3">' +
-                        '<label for="name" class="form-label">Doctor Name</label>' +
-                        '<input type="text" id="name" value="' + doctorName + '" name="doctor_name" class="form-control" placeholder="Enter Name" required />' +
-                        '</div>' +
-                        '<div class="col-12 mb-3">' +
-                        '<label for="about" class="form-label">About Doctor</label>' +
-                        '<textarea id="about" name="about_doctor" class="form-control" placeholder="Enter About" required>' + doctorAbout + '</textarea>' +
-                        '</div>' +
-                        '<div class="col-12 mb-3">' +
-                        '<label for="formFile" class="form-label">Doctor Photo</label>' +
-                        '<input class="form-control" name="image" id="image" type="file" accept="image/*">' +
-                        '</div>' +
-                        '<div class="col-12 mb-3">' +
-                        '<label for="formFile" class="form-label">Doctor Photo</label>' +
-                        // Display current photo if available, or default image
-                        (doctorPhoto ?
-                            '<img src="' + doctorPhotoPath + doctorPhoto + '" alt="user-avatar" class="d-block rounded m-3" width="80" id="uploadedAvatar">' :
-                            '<img src="assets/img/avatars/1.png" alt="user-avatar" class="d-block rounded m-3" width="80" id="uploadedAvatar">'
-                        ) +
-                        '</div>'
-                    );
-                } else {
-                    $('#edit-additional-fields').empty();
-                }
-                //
-                $('#editUserModel').modal('show');
+            if (!response.success) {
+                showToast(response.message, 'danger');
+                return;
             }
+
+            var user = response.data;
+            $('#user_id').val(user.id);
+            $('#user-name').val(user.username);
+            $('#edit-email').val(user.email);
+            $('#password, #confirm-password').val('');
+            $('#is_active').val(user.is_active);
+            $('#edit_permission').val(user.role).trigger('change');
+
+            if (user.role === 'doctor') {
+                $('#doctor_id').val(user.doctor_id);
+                $('#edit-doctor-name').val(user.name);
+                $('#edit-doctor-about').val(user.about);
+            }
+
+            $('#editUserModel').modal('show');
         },
         error: function (error) {
-            // Handle the error
             console.error('Error submitting the form:', error);
-        },
-        complete: function (response) {
-            // This will be executed regardless of success or error
-            console.log('Request complete:', response);
+            showToast('Something went wrong..!', 'danger');
         }
     });
 }

@@ -84,7 +84,7 @@ class UserController extends BaseController
         $doctorName = $this->input('doctor_name');
         $doctorAbout = $this->input('about_doctor');
 
-        $this->validateUserFields($username, $email);
+        $this->validateUserFields($username, $email, false);
         $this->validatePermission($role);
         if ($role === PERMISSION_DOCTOR) {
             $this->validateDoctorFields($doctorName, $doctorAbout);
@@ -159,16 +159,22 @@ class UserController extends BaseController
      *
      * @throws InvalidArgumentException With the message to show to the user
      */
-    private function validateUserFields($username, $email)
+    private function validateUserFields($username, $email, $requirePassword = true)
     {
-        $this->requireFields(['password', 'confirm_password']);
-
         if (empty($username) || empty($email)) {
             throw new InvalidArgumentException('Required fields are missing!');
         }
 
-        if ($this->input('password') !== $this->input('confirm_password')) {
-            throw new InvalidArgumentException('Passwords do not match..!');
+        $password = $this->input('password');
+        $confirmPassword = $this->input('confirm_password');
+        if ($requirePassword || $password !== '' || $confirmPassword !== '') {
+            if ($password === '' || $confirmPassword === '') {
+                throw new InvalidArgumentException('Both password fields are required.');
+            }
+
+            if ($password !== $confirmPassword) {
+                throw new InvalidArgumentException('Passwords do not match..!');
+            }
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
