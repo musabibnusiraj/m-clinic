@@ -117,8 +117,7 @@ class User extends BaseModel
     {
         return $this->pm->fetchOne(
             'SELECT users.id, users.username, users.email, users.is_active, users.role,
-                    doctors.id AS doctor_id, doctors.name, doctors.about, doctors.photo,
-                    doctors.is_active AS doctor_is_active
+                    doctors.id AS doctor_id, doctors.name, doctors.about, doctors.photo
              FROM users
              LEFT JOIN doctors ON doctors.user_id = users.id
              WHERE users.id = :id',
