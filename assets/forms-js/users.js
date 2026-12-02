@@ -7,14 +7,13 @@ $(document).ready(function () {
         var form = $('#create-form')[0] ?? null;
         if (!form) { console.log('Something went wrong..'); return; }
 
-        if (!validatePasswords('passwordInput', 'confirmPasswordInput')) {
-            console.log('Passwords do not match..!');
-            showAlert('Passwords do not match..!', 'danger'); // Prevent form submission if passwords do not match
-            return;
-        }
-
         var url = $('#create-form').attr('action');
-        if (form.checkValidity() && form.reportValidity()) {
+        var password = form.elements.password;
+        var confirmPassword = form.elements.confirm_password;
+        var passwordsMismatch = password.value && confirmPassword.value && password.value !== confirmPassword.value;
+        confirmPassword.setCustomValidity(passwordsMismatch ? 'Passwords do not match.' : '');
+
+        if (form.reportValidity()) {
             var formData = new FormData(form);
             console.log('Form data to be sent:', formData);
             // Perform AJAX request
@@ -45,9 +44,11 @@ $(document).ready(function () {
 
                 }
             });
-        } else {
-            showAlert('Form is not valid. Please check your inputs.', 'danger');
         }
+    });
+
+    $('#passwordInput, #confirmPasswordInput').on('input', function () {
+        $('#confirmPasswordInput')[0].setCustomValidity('');
     });
 
     // Trigger change event on page load if doctor role is selected by default
