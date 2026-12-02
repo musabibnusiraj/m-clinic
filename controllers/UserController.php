@@ -34,9 +34,14 @@ class UserController extends BaseController
         $username   = $this->input('name');
         $email      = $this->input('email');
         $role = $this->input('role');
+        $doctorName = $this->input('doctor_name');
+        $doctorAbout = $this->input('about_doctor');
 
         $this->validateUserFields($username, $email);
         $this->validatePermission($role);
+        if ($role === PERMISSION_DOCTOR) {
+            $this->validateDoctorFields($doctorName, $doctorAbout);
+        }
 
         $user = new User();
         if ($user->isUsernameOrEmailTaken($username, $email)) {
@@ -57,8 +62,8 @@ class UserController extends BaseController
 
         if ($role === PERMISSION_DOCTOR) {
             (new Doctor())->createDoctor(
-                $this->input('doctor_name'),
-                $this->input('about_doctor'),
+                trim($doctorName),
+                trim($doctorAbout),
                 $userId,
                 $photoFileName
             );
@@ -76,9 +81,14 @@ class UserController extends BaseController
         $username   = $this->input('user_name');
         $email      = $this->input('email');
         $role = $this->input('role', PERMISSION_DOCTOR);
+        $doctorName = $this->input('doctor_name');
+        $doctorAbout = $this->input('about_doctor');
 
         $this->validateUserFields($username, $email);
         $this->validatePermission($role);
+        if ($role === PERMISSION_DOCTOR) {
+            $this->validateDoctorFields($doctorName, $doctorAbout);
+        }
 
         $user = new User();
         if ($user->isUsernameOrEmailTaken($username, $email, $id)) {
@@ -96,8 +106,8 @@ class UserController extends BaseController
         if ($role === PERMISSION_DOCTOR) {
             (new Doctor())->updateDetails(
                 $this->input('doctor_id'),
-                $this->input('doctor_name'),
-                $this->input('about_doctor')
+                trim($doctorName),
+                trim($doctorAbout)
             );
         }
 
@@ -175,6 +185,18 @@ class UserController extends BaseController
     {
         if (!in_array($role, [PERMISSION_OPERATOR, PERMISSION_DOCTOR], true)) {
             throw new InvalidArgumentException('Invalid role.');
+        }
+    }
+
+    /**
+     * Doctor profiles require a non-empty name and about text.
+     *
+     * @throws InvalidArgumentException
+     */
+    private function validateDoctorFields($name, $about)
+    {
+        if (!is_string($name) || trim($name) === '' || !is_string($about) || trim($about) === '') {
+            throw new InvalidArgumentException('Doctor name and about are required.');
         }
     }
 }
