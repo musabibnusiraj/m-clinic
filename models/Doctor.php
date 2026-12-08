@@ -135,4 +135,13 @@ class Doctor extends BaseModel
             [':user_id' => $userId]
         );
     }
+
+    public function getAllActive()
+    {
+        return $this->pm->fetchAll(
+            'SELECT doctors.* FROM doctors
+             INNER JOIN users ON users.id = doctors.user_id
+             WHERE users.is_active = 1'
+        );
+    }
 }
