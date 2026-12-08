@@ -35,6 +35,7 @@ $(document).ready(function () {
             $('#availability_to').val(response.data.session_to.substring(0, 5));
             $('#availability_doctor').val(response.data.doctor_id);
             $('#availability_is_active').val(response.data.is_active);
+            
             $modal.modal('show');
         });
     });

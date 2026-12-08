@@ -39,14 +39,21 @@ $doctors = (new Doctor())->getAllActive();   // for the doctor drop-down in the 
         <tbody class="table-border-bottom-0">
           <?php
           foreach ($availabilities as $key => $availability) {
+            $sessionFrom = !empty($availability['session_from'])
+              ? (new DateTime($availability['session_from']))->format('h:i A')
+              : '';
+            $sessionTo = !empty($availability['session_to'])
+              ? (new DateTime($availability['session_to']))->format('h:i A')
+              : '';
           ?>
             <tr>
               <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong class="text-capitalize"><?= e($availability['day'] ?? '') ?></strong></td>
-              <td><?= e($availability['session_from'] ?? '') ?></td>
-              <td><?= e($availability['session_to'] ?? '') ?></td>
+              <td><?= e($sessionFrom) ?></td>
+              <td><?= e($sessionTo) ?></td>
               <td><?= e($availability['doctor_name'] ?? '') ?></td>
               <td>
-                <span class="badge bg-<?= $availability['is_active'] == 1 ? 'success' : 'danger'; ?>">
+                <span class="badge rounded-pill bg-<?= $availability['is_active'] == 1 ? 'success' : 'danger'; ?>">
+                  
                   <?= $availability['is_active'] == 1 ? 'Active' : ' Inactive'; ?>
                 </span>
               </td>
