@@ -23,7 +23,7 @@ define('DB_NAME', 'clinic');
 // ---------------------------------------------------------------------
 define('BASE_PATH', __DIR__);          // Absolute folder path of the project (for PHP includes)
 define('APP_FOLDER', '/');   // Folder name under the web root (used to build URLs)
-define('SLOT_DURATION', 'PT60M');      // Length of one appointment slot (ISO 8601: 60 minutes)
+define('SLOT_DURATION', 'PT120M');      // Length of one appointment slot (ISO 8601: 60 minutes)
 
 // Role names stored in the `users.role` column
 define('PERMISSION_OPERATOR', 'operator');
