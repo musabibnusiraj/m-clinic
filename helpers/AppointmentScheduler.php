@@ -115,8 +115,7 @@ class AppointmentScheduler
         echo $this->renderDoctorHeader($doctor);
 
         // Render the main schedule content
-        echo '<section class="container">';
-        echo '<div class="container-fluid">';
+        echo '<main class="container-xxl flex-grow-1 container-p-y schedule-page">';
 
         if (empty($this->availableSlots)) {
             echo $this->renderNoAvailabilityMessage();
@@ -124,10 +123,7 @@ class AppointmentScheduler
             $this->renderWeeklySchedule();
         }
 
-        echo '</div>';
-        echo '</section>';
-
-        // echo '</div>';
+        echo '</main>';
     }
 
     /**
@@ -210,8 +206,12 @@ class AppointmentScheduler
         $dateString = $date->format('Y-m-d'); // e.g., '2025-01-01'
 
         // Render day header
-        echo '<div class="row my-5 border rounded border-secondary">';
-        echo '<h3 class="mt-4 text-capitalize">' . $dateFormatted . '</h3>';
+        echo '<section class="schedule-day card">';
+        echo '<div class="schedule-day__header">';
+        echo '<h3 class="schedule-day__title">' . htmlspecialchars($dayName) . '</h3>';
+        echo '<p class="schedule-day__date">' . htmlspecialchars($dateFormatted) . '</p>';
+        echo '</div>';
+        echo '<div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-2 g-lg-3 schedule-slot-grid">';
 
         // Render all time slots for this day
         foreach ($daySlots as $slot) {
@@ -220,6 +220,7 @@ class AppointmentScheduler
         }
 
         echo '</div>';
+        echo '</section>';
     }
 
     /**
@@ -327,11 +328,11 @@ class AppointmentScheduler
      */
     private function renderSlotCard($slot)
     {
-        echo '<div class="col-3">';
-        echo '<div class="card m-3 mb-5">';
+        echo '<div class="col schedule-slot">';
+        echo '<div class="card schedule-slot__card">';
         echo '<div class="card-body">';
-        echo '<h5 class="card-title">Appointment Slot</h5>';
-        echo '<p class="card-text">' . date('h:i A', strtotime($slot['from'])) . ' to ' . date('h:i A', strtotime($slot['to'])) . '</p>';
+        echo '<p class="schedule-slot__label">Appointment</p>';
+        echo '<p class="schedule-slot__time">' . date('h:i A', strtotime($slot['from'])) . ' <span aria-hidden="true">–</span> ' . date('h:i A', strtotime($slot['to'])) . '</p>';
 
         // Render button based on slot status
         echo $this->renderSlotButton($slot);
@@ -374,7 +375,7 @@ class AppointmentScheduler
      */
     private function renderNoAvailabilityMessage()
     {
-        return '<h1 class="card p-3 text-danger text-center">No doctor availabilities.</h1>';
+        return '<div class="card schedule-empty-state" role="status"><h2 class="h5 mb-1">No appointments available</h2><p class="mb-0">This doctor has not added any availability yet.</p></div>';
     }
 
     /**
@@ -391,18 +392,15 @@ class AppointmentScheduler
         $doctorAbout = htmlspecialchars($doctor['about'] ?? '');
         $backUrl = url('views/admin/booking.php');
 
-        return '<div class="container">
-                    <div class="row">
-                        <div class="col-8">
-                            <h2 class="mt-5">' . $doctorName . '</h2>
-                            <h5 class="mb-3">' . $doctorAbout . '</h5>
+        return '<div class="container-xxl schedule-page">
+                    <header class="schedule-doctor-header">
+                        <div class="schedule-doctor-header__identity">
+                            <p class="schedule-eyebrow">Appointment schedule</p>
+                            <h1 class="schedule-doctor-header__name">' . $doctorName . '</h1>
+                            ' . ($doctorAbout !== '' ? '<p class="schedule-doctor-header__about">' . $doctorAbout . '</p>' : '') . '
                         </div>
-                        <div class="col-4">
-                            <div class="form-group d-flex justify-content-end mx-5 my-5">
-                                <a href="' . $backUrl . '" class="btn btn-dark active">Back</a>
-                            </div>
-                        </div>
-                    </div>
+                        <a href="' . $backUrl . '" class="btn btn-dark active schedule-back-link">Back to booking</a>
+                    </header>
                 </div>';
     }
 

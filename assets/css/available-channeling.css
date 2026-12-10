@@ -1,0 +1,230 @@
+.schedule-page {
+    --schedule-ink: #344054;
+    --schedule-muted: #667085;
+    --schedule-line: #e6eaf0;
+    --schedule-accent: var(--bs-primary, #696cff);
+}
+
+.schedule-doctor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 0 1.75rem;
+    border-bottom: 1px solid var(--schedule-line);
+}
+
+.schedule-doctor-header__identity {
+    min-width: 0;
+}
+
+.schedule-eyebrow {
+    margin: 0 0 0.4rem;
+    color: var(--schedule-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.schedule-doctor-header__name {
+    margin: 0;
+    color: var(--schedule-ink);
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.schedule-doctor-header__about {
+    max-width: 48rem;
+    margin: 0.55rem 0 0;
+    color: var(--schedule-muted);
+    line-height: 1.55;
+}
+
+.schedule-back-link {
+    flex: 0 0 auto;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main.schedule-page {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.schedule-day {
+    margin: 0 0 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--schedule-line);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 0.2rem 0.75rem rgba(34, 48, 73, 0.045);
+}
+
+.schedule-day__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.schedule-day__title {
+    margin: 0;
+    color: var(--schedule-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.schedule-day__date {
+    margin: 0;
+    color: var(--schedule-muted);
+    font-size: 0.875rem;
+    text-align: right;
+}
+
+.schedule-slot-grid {
+    margin-top: 0;
+}
+
+.schedule-slot {
+    min-width: 0;
+}
+
+.schedule-slot__card {
+    height: 100%;
+    border: 1px solid var(--schedule-line);
+    border-radius: 0.65rem;
+    box-shadow: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.schedule-slot__card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.9rem;
+}
+
+.schedule-slot__label {
+    margin: 0;
+    color: var(--schedule-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.schedule-slot__time {
+    margin: 0;
+    color: var(--schedule-ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.schedule-slot__time span {
+    color: var(--schedule-muted);
+    font-weight: 400;
+}
+
+.schedule-slot .btn {
+    width: 100%;
+    min-height: 2.5rem;
+    margin-top: auto;
+}
+
+.schedule-slot .btn-primary.active:hover,
+.schedule-slot .btn-primary.active:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 0.25rem 0.6rem rgba(105, 108, 255, 0.2);
+}
+
+.schedule-slot .btn:disabled {
+    opacity: 0.8;
+}
+
+.schedule-empty-state {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border-color: var(--schedule-line);
+    color: var(--schedule-ink);
+}
+
+.schedule-empty-state p {
+    color: var(--schedule-muted);
+}
+
+#appointmentModal .modal-body {
+    overflow-y: auto;
+}
+
+#appointmentModal .modal-footer .btn {
+    min-height: 2.6rem;
+}
+
+@media (max-width: 575.98px) {
+    .schedule-doctor-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.1rem 0 1.25rem;
+    }
+
+    .schedule-back-link {
+        align-self: flex-start;
+    }
+
+    main.schedule-page {
+        padding-top: 1rem;
+    }
+
+    .schedule-day {
+        margin-bottom: 0.9rem;
+        padding: 0.9rem;
+    }
+
+    .schedule-day__header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.15rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .schedule-day__date {
+        font-size: 0.8rem;
+        text-align: left;
+    }
+
+    .schedule-slot__card .card-body {
+        gap: 0.4rem;
+        padding: 0.7rem;
+    }
+
+    .schedule-slot__time {
+        font-size: 0.85rem;
+    }
+
+    #appointmentModal .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    #appointmentModal .modal-content {
+        max-height: calc(100dvh - 1rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .schedule-slot__card {
+        transition: none;
+    }
+
+    .schedule-slot .btn-primary.active:hover,
+    .schedule-slot .btn-primary.active:focus-visible {
+        transform: none;
+    }
+}
