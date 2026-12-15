@@ -65,7 +65,7 @@ class Payment extends BaseModel
                     apt.appointment_no AS appointment_no
              FROM payments AS pmt
              INNER JOIN appointments AS apt ON apt.id = pmt.appointment_id
-             INNER JOIN treatments AS tmt ON tmt.id = apt.treatment_id'
+             INNER JOIN treatments AS tmt ON tmt.id = apt.treatment_id order by apt.appointment_no desc'
         );
     }
 }
