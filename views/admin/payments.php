@@ -104,25 +104,25 @@ $payments = $paymentModel->getAllWithTreatmentAndAppointment();
                         </div>
                     </div>
                     <div class="row g-2">
-                        <div class="col mb-4 form-group">
+                        <div class="col-md-5 mb-4 form-group">
                             <label for="treatment_fee">Treatment Fee</label>
                             <input type="text" class="form-control treatment_fee" disabled>
                         </div>
-                        <div class="col mb-4 form-group">
+                        <div class="col-md-2 mb-4 form-group">
                             <label for="treatment_fee_paid_status"></label>
                             <div class="d-block">
                                 <span class="badge bg-label-warning me-1 m-2 ml-3 text-right" id="treatment_fee_paid_status">Pending</span>
                             </div>
+                        </div>
+                        <div class="col-md-5 mb-4 form-group">
+                            <label for="quantity">Per Tooth Or Quantity</label>
+                            <input type="number" class="form-control" id="quantity" name="quantity" value="1" required>
                         </div>
                     </div>
                     <div class="row g-2">
                         <div class="col mb-4 form-group">
                             <label for="total_treatment_fee">Total Treatment fee </label>
                             <input type="text" class=" form-control total_treatment_fee" disabled>
-                        </div>
-                        <div class="col mb-4 form-group">
-                            <label for="quantity">Per Tooth Or Quantity</label>
-                            <input type="number" class="form-control" id="quantity" name="quantity" value="1" required>
                         </div>
                     </div>
                     <div class="form-check ml-3 mb-3">
@@ -133,13 +133,13 @@ $payments = $paymentModel->getAllWithTreatmentAndAppointment();
                         <div class="col mb-4 form-group text-right">
                             <div id="fees" class="fees card p-3">
                                 <span class='d-block'><i class='text-muted '>Registration Fee:</i>
-                                    LKR <span class="registration_fee">1000</span>
+                                    LKR <span class="registration_fee">0</span>
                                 </span>
                                 <span class='d-block'><i class='text-muted '>Total Treatment Fee:</i>
-                                    LKR <span class="total_treatment_fee">5000</span>
+                                    LKR <span class="total_treatment_fee">0</span>
                                 </span>
                                 <span class='d-block'><i class='text-muted '><b>Total:</i>
-                                    LKR <span class="total_fee">6000</b></span>
+                                    LKR <span class="total_fee">0</b></span>
                                 </span>
                             </div>
                         </div>
