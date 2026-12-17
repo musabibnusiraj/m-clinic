@@ -163,11 +163,61 @@ $(document).ready(function ($) {
 });
 
 $(document).ready(function () {
+    var getInvoiceId = function () {
+        return $('#invoiceModal .invoice-id').text().trim() || 'unknown';
+    };
+
     // Event handler for the "Print" button
     $('#printBtn').on('click', function () {
+        var invoiceId = getInvoiceId();
+        var modalHeader = $('#invoiceModal .modal-header')[0].cloneNode(true);
+        var modalBody = $('#invoiceModal .modal-body')[0].cloneNode(true);
+        var printFrame = document.createElement('iframe');
+
+        printFrame.style.position = 'fixed';
+        printFrame.style.width = '0';
+        printFrame.style.height = '0';
+        printFrame.style.border = '0';
+        document.body.appendChild(printFrame);
+
+        var printDocument = printFrame.contentWindow.document;
+        printDocument.open();
+        printDocument.write(
+            '<html><head><title>invoice-' + invoiceId + '</title>' +
+            '<style>' +
+            '@page { size: A4; margin: 10mm; }' +
+            'body { margin: 0; font-family: Arial, sans-serif; color: #000; }' +
+            '.modal-header { border-bottom: 1px solid #ddd; padding: 12px 0; }' +
+            '.modal-title { margin: 0; font-size: 20px; }' +
+            '.modal-body { padding: 12px 0; }' +
+            '.row { display: flex; width: 100%; }' +
+            '.col-md-6 { width: 50%; }' +
+            'table { width: 100%; border-collapse: collapse; }' +
+            'th, td { border: 1px solid #ddd; padding: 8px; }' +
+            'p { margin: 4px 0; }' +
+            '.mt-3 { margin-top: 12px; }' +
+            '.text-center { text-align: center; }' +
+            '.text-right { text-align: right; }' +
+            '</style></head><body></body></html>'
+        );
+        printDocument.close();
+
+        printDocument.body.appendChild(modalHeader);
+        printDocument.body.appendChild(modalBody);
+
+        printFrame.contentWindow.addEventListener('afterprint', function () {
+            document.body.removeChild(printFrame);
+        });
+        printFrame.contentWindow.focus();
+        printFrame.contentWindow.print();
+    });
+
+    // Event handler for the "Download PDF" button
+    $('#downloadBtn').on('click', function () {
         // Get the modal content
         var modalHeader = $('#invoiceModal .modal-header')[0].cloneNode(true);
         var modalBody = $('#invoiceModal .modal-body')[0].cloneNode(true);
+        var invoiceId = getInvoiceId();
 
         // Create a container div for both header and body
         var container = document.createElement('div');
@@ -177,7 +227,7 @@ $(document).ready(function () {
         // Create a configuration object for html2pdf
         var pdfOptions = {
             margin: 10,
-            filename: 'invoice.pdf',
+            filename: 'invoice-' + (invoiceId || 'unknown') + '.pdf',
             image: {
                 type: 'jpeg',
                 quality: 0.98
