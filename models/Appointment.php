@@ -21,10 +21,13 @@ class Appointment extends BaseModel
 
     /** SQL used by every "list" query: appointment + treatment name + doctor name */
     const SELECT_WITH_DETAILS =
-    'SELECT apt.*, tmt.name AS treatment_name, dr.name AS doctor_name
+    'SELECT apt.*, tmt.name AS treatment_name, dr.name AS doctor_name,
+            pmt.id AS payment_id, pmt.registration_fee, pmt.registration_fee_paid,
+            pmt.treatment_fee, pmt.quantity, pmt.treatment_fee_paid
          FROM appointments AS apt
          INNER JOIN doctors AS dr ON apt.doctor_id = dr.id
-         INNER JOIN treatments AS tmt ON tmt.id = apt.treatment_id';
+         INNER JOIN treatments AS tmt ON tmt.id = apt.treatment_id
+         LEFT JOIN payments AS pmt ON pmt.appointment_id = apt.id';
 
     protected function getTableName()
     {

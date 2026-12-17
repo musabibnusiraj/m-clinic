@@ -19,7 +19,6 @@ $loginPage = url('views/auth/login.php');
  */
 function failLogin(SessionManager $sm, $message, $loginPage)
 {
-    dd($message, ' Error in login ');
     $sm->setAttribute('error', $message);
     header('Location: ' . $loginPage);
     exit;
